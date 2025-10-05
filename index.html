@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GitHub Pages Directory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f7;
+      --fg: #1f2933;
+      --panel: #ffffff;
+      --border: #d2d6dc;
+      --accent: #2563eb;
+      --muted: rgba(31, 41, 55, 0.72);
+      --muted-strong: rgba(31, 41, 55, 0.87);
+      --card-shadow: rgba(15, 23, 42, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --fg: #e2e8f0;
+        --panel: #111827;
+        --border: #1f2937;
+        --accent: #60a5fa;
+        --muted: rgba(226, 232, 240, 0.72);
+        --muted-strong: rgba(226, 232, 240, 0.87);
+        --card-shadow: rgba(15, 23, 42, 0.4);
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      padding-bottom: 2rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    header {
+      padding: 2.5rem 1.25rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 2.2vw + 1.5rem, 2.5rem);
+    }
+    header p {
+      margin: 0.5rem auto 0;
+      max-width: 40rem;
+      color: var(--muted);
+    }
+    main {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    section.controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 20px 30px -30px var(--card-shadow);
+    }
+    form label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .input-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1 1 16rem;
+      min-width: 12rem;
+      padding: 0.625rem 0.75rem;
+      font-size: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: inherit;
+    }
+    button {
+      border: none;
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.625rem 1.1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .hint {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--muted-strong);
+    }
+    #status {
+      margin: 1.5rem 0 0;
+      padding: 0.75rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 0.75rem;
+      background: rgba(37, 99, 235, 0.08);
+      color: inherit;
+    }
+    #status[data-tone="info"],
+    #status[data-tone="busy"] {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    #status[data-tone="success"] {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    #status[data-tone="warning"] {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    #status[data-tone="error"] {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    ul#site-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .site-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      box-shadow: 0 24px 40px -36px var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .repo-link {
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+    .site-description {
+      margin: 0;
+      color: var(--muted);
+    }
+    .site-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .site-url {
+      word-break: break-word;
+    }
+    footer {
+      text-align: center;
+      margin: 3rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GitHub Pages Directory</h1>
+    <p>Load any GitHub username to see a curated list of their public repositories that publish with GitHub Pages.</p>
+  </header>
+  <main>
+    <section class="controls">
+      <form id="user-form" autocomplete="off">
+        <label for="username">GitHub username</label>
+        <div class="input-row">
+          <input id="username" type="text" name="username" placeholder="octocat" required>
+          <button type="submit">Load sites</button>
+          <button type="button" id="clear-user" class="secondary">Clear</button>
+        </div>
+        <p class="hint">Currently showing: <strong id="active-user">not loaded</strong></p>
+      </form>
+      <div id="status" role="status" aria-live="polite" data-tone="info">Enter a GitHub username to get started.</div>
+    </section>
+    <ul id="site-list"></ul>
+  </main>
+  <template id="site-template">
+    <li class="site-card">
+      <div class="site-header">
+        <h2 class="site-title"><a class="site-link" target="_blank" rel="noopener noreferrer"></a></h2>
+        <a class="repo-link" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+      </div>
+      <p class="site-description"></p>
+      <div class="site-meta">
+        <span class="site-url"></span>
+        <span class="updated-at"></span>
+      </div>
+    </li>
+  </template>
+  <footer>
+    Built with the GitHub REST API. Data refreshes live from GitHub when you load a user.
+  </footer>
+  <script>
+(function () {
+  const DEFAULT_USERNAME = '';
+  const STORAGE_KEY = 'github-pages-directory.username';
+
+  const form = document.getElementById('user-form');
+  const userInput = document.getElementById('username');
+  const statusEl = document.getElementById('status');
+  const listEl = document.getElementById('site-list');
+  const activeUserEl = document.getElementById('active-user');
+  const template = document.getElementById('site-template');
+  const clearButton = document.getElementById('clear-user');
+
+  function sanitizeUsername(raw) {
+    if (!raw) {
+      return '';
+    }
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      return '';
+    }
+    if (/^@/.test(trimmed)) {
+      return trimmed.slice(1);
+    }
+    try {
+      const possibleUrl = new URL(trimmed);
+      if (/github\.com$/i.test(possibleUrl.hostname)) {
+        const segments = possibleUrl.pathname.split('/').filter(Boolean);
+        if (segments.length > 0) {
+          return segments[0];
+        }
+      }
+    } catch (error) {
+      // value is not a URL, fall through
+    }
+    return trimmed;
+  }
+
+  function setStatus(message, tone) {
+    statusEl.textContent = message;
+    statusEl.dataset.tone = tone || 'info';
+  }
+
+  function formatUpdated(isoString) {
+    if (!isoString) {
+      return 'Updated date unavailable';
+    }
+    const parsed = new Date(isoString);
+    if (Number.isNaN(parsed.getTime())) {
+      return 'Updated date unavailable';
+    }
+    return 'Updated ' + parsed.toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  }
+
+  function normalizeUrl(rawUrl) {
+    if (!rawUrl) {
+      return '';
+    }
+    const trimmed = rawUrl.trim();
+    if (trimmed.length === 0) {
+      return '';
+    }
+    if (/^https?:\/\//i.test(trimmed)) {
+      return trimmed;
+    }
+    return 'https://' + trimmed.replace(/^\/+/, '');
+  }
+
+  function computeSite(repo, username) {
+    const owner = repo.owner && repo.owner.login ? repo.owner.login : username;
+    const ownerLower = owner ? owner.toLowerCase() : '';
+    const repoLower = repo.name ? repo.name.toLowerCase() : '';
+    const isProfileSite = ownerLower && repoLower === ownerLower + '.github.io';
+
+    const homepage = normalizeUrl(repo.homepage);
+    const url = homepage || (isProfileSite
+      ? 'https://' + repo.name
+      : 'https://' + owner + '.github.io/' + repo.name + '/');
+
+    return {
+      title: repo.name,
+      description: repo.description || '',
+      url: url,
+      repoUrl: repo.html_url,
+      updatedAt: repo.pushed_at
+    };
+  }
+
+  function renderSites(sites) {
+    listEl.replaceChildren();
+    const fragment = document.createDocumentFragment();
+    sites.forEach(function (site) {
+      const node = template.content.cloneNode(true);
+      const siteLink = node.querySelector('.site-link');
+      const repoLink = node.querySelector('.repo-link');
+      const description = node.querySelector('.site-description');
+      const urlText = node.querySelector('.site-url');
+      const updated = node.querySelector('.updated-at');
+
+      siteLink.href = site.url;
+      siteLink.textContent = site.title;
+      repoLink.href = site.repoUrl;
+      description.textContent = site.description || 'No description provided.';
+      urlText.textContent = site.url;
+      updated.textContent = formatUpdated(site.updatedAt);
+
+      fragment.appendChild(node);
+    });
+    listEl.appendChild(fragment);
+  }
+
+  async function fetchAllRepos(username) {
+    const perPage = 100;
+    const repos = [];
+    for (let page = 1; page <= 10; page += 1) {
+      const url = 'https://api.github.com/users/' + encodeURIComponent(username) +
+        '/repos?per_page=' + perPage + '&page=' + page;
+      const response = await fetch(url, {
+        headers: {
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!response.ok) {
+        let message = 'Request failed with status ' + response.status;
+        let errorBody = null;
+        try {
+          errorBody = await response.json();
+        } catch (parseError) {
+          // ignore secondary error
+        }
+        if (response.status === 404) {
+          message = 'That GitHub username was not found. Double-check the handle.';
+        } else if (errorBody && errorBody.message) {
+          message = errorBody.message;
+        }
+        const apiError = new Error(message);
+        apiError.status = response.status;
+        throw apiError;
+      }
+      const data = await response.json();
+      if (!Array.isArray(data) || data.length === 0) {
+        break;
+      }
+      repos.push(...data);
+      if (data.length < perPage) {
+        break;
+      }
+    }
+    return repos;
+  }
+
+  async function loadSites(username) {
+    if (!username) {
+      setStatus('Enter a GitHub username to get started.', 'info');
+      return;
+    }
+    activeUserEl.textContent = username;
+    setStatus('Loading repositories...', 'busy');
+    listEl.replaceChildren();
+    try {
+      const repos = await fetchAllRepos(username);
+      const sites = [];
+      const seenUrls = new Set();
+      repos.forEach(function (repo) {
+        if (!repo || !repo.name) {
+          return;
+        }
+        const ownerLogin = repo.owner && repo.owner.login ? repo.owner.login : username;
+        const ownerLower = ownerLogin ? ownerLogin.toLowerCase() : '';
+        const repoLower = repo.name.toLowerCase();
+        const publishes = repo.has_pages || (ownerLower && repoLower === ownerLower + '.github.io');
+        if (!publishes) {
+          return;
+        }
+        const site = computeSite(repo, username);
+        if (!site.url || seenUrls.has(site.url)) {
+          return;
+        }
+        seenUrls.add(site.url);
+        sites.push(site);
+      });
+
+      sites.sort(function (a, b) {
+        const aTime = a.updatedAt || '';
+        const bTime = b.updatedAt || '';
+        return bTime.localeCompare(aTime);
+      });
+
+      if (sites.length === 0) {
+        setStatus('No GitHub Pages sites were found for this user.', 'warning');
+        return;
+      }
+
+      renderSites(sites);
+      setStatus('Found ' + sites.length + ' GitHub Pages site' + (sites.length === 1 ? '' : 's') + '.', 'success');
+    } catch (error) {
+      console.error(error);
+      if (error && error.status === 404) {
+        setStatus('We could not find that GitHub user. Try entering just the username (for example, "octocat").', 'warning');
+        return;
+      }
+      if (error && error.status === 403 && /rate limit/i.test(String(error.message))) {
+        setStatus('GitHub rate limit reached. Wait a minute, then try again.', 'warning');
+        return;
+      }
+      setStatus('We could not fetch data: ' + error.message, 'error');
+    }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const username = sanitizeUsername(userInput.value);
+    userInput.value = username;
+    if (!username) {
+      setStatus('Please enter a GitHub username.', 'warning');
+      return;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, username);
+    } catch (storageError) {
+      console.warn('localStorage is not available', storageError);
+    }
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set('user', username);
+    window.history.replaceState(null, '', currentUrl.toString());
+    loadSites(username);
+  });
+
+  clearButton.addEventListener('click', function () {
+    userInput.value = '';
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (storageError) {
+      console.warn('localStorage is not available', storageError);
+    }
+    window.history.replaceState(null, '', window.location.pathname);
+    activeUserEl.textContent = 'not loaded';
+    listEl.replaceChildren();
+    setStatus('Cleared the stored username. Enter a new one to continue.', 'info');
+    userInput.focus();
+  });
+
+  function initialUsername() {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = sanitizeUsername(params.get('user'));
+    if (fromQuery) {
+      return fromQuery;
+    }
+    try {
+      const stored = sanitizeUsername(window.localStorage.getItem(STORAGE_KEY));
+      if (stored) {
+        return stored;
+      }
+    } catch (storageError) {
+      console.warn('localStorage is not available', storageError);
+    }
+    if (DEFAULT_USERNAME && DEFAULT_USERNAME.trim()) {
+      return sanitizeUsername(DEFAULT_USERNAME);
+    }
+    return '';
+  }
+
+  function init() {
+    const startUser = initialUsername();
+    if (startUser) {
+      userInput.value = startUser;
+      loadSites(startUser);
+    } else {
+      setStatus('Enter a GitHub username to get started.', 'info');
+      userInput.focus();
+    }
+  }
+
+  init();
+})();
+  </script>
+</body>
+</html>
+
+
+
+
+
